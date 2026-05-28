@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WRC Partnership Footprint</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-brand">
+        <svg class="brand-drop" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2 C12 2 3 13 3 19 A9 9 0 0 0 21 19 C21 13 12 2 12 2Z" fill="#1a5c9e"/>
+        </svg>
+        <div>
+          <span class="eyebrow">Water Research Commission</span>
+          <h1>Partnership Footprint</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="filter-group">
+          <button class="filter-btn active" data-scope="all">All</button>
+          <button class="filter-btn" data-scope="national">National</button>
+          <button class="filter-btn" data-scope="african">African</button>
+          <button class="filter-btn" data-scope="international">International</button>
+        </div>
+        <div class="cap-group">
+          <button class="cap-btn" data-cap="cb">Capacity Building</button>
+          <button class="cap-btn" data-cap="kd">Knowledge Dissemination</button>
+          <button class="cap-btn" data-cap="rdi">RD&amp;I</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="map-wrap">
+      <svg id="world-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <g id="land-layer"></g>
+        <g id="sa-inset-group"></g>
+        <g id="dots-layer"></g>
+      </svg>
+      <div id="tooltip"></div>
+    </div>
+
+    <div id="stats-bar">
+      <div class="stat"><span id="s-total">0</span><label>Partners</label></div>
+      <div class="stat nat"><span id="s-nat">0</span><label>National</label></div>
+      <div class="stat afr"><span id="s-afr">0</span><label>African</label></div>
+      <div class="stat intl"><span id="s-intl">0</span><label>International</label></div>
+    </div>
+
+    <div id="legend">
+      <div class="leg-row"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 1C7 1 1 9 1 13a6 6 0 0 0 12 0C13 9 7 1 7 1Z" fill="#1a5c9e"/></svg>National</div>
+      <div class="leg-row"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 1C7 1 1 9 1 13a6 6 0 0 0 12 0C13 9 7 1 7 1Z" fill="#1a7a4a"/></svg>African</div>
+      <div class="leg-row"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 1C7 1 1 9 1 13a6 6 0 0 0 12 0C13 9 7 1 7 1Z" fill="#8b3a9e"/></svg>International</div>
+    </div>
+
+    <div id="panel" class="hidden">
+      <div id="panel-head">
+        <div id="panel-badge"></div>
+        <button id="panel-close" aria-label="Close">&#x2715;</button>
+      </div>
+      <h2 id="panel-title"></h2>
+      <p id="panel-subtitle"></p>
+      <div id="partner-list"></div>
+      <div id="partner-detail" class="hidden">
+        <button id="back-btn">&#x2190; All partners</button>
+        <h3 id="detail-name"></h3>
+        <div id="detail-caps"></div>
+        <p id="detail-notes"></p>
+        <a id="detail-link" href="#" target="_blank" rel="noopener">Visit website &#x2197;</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
